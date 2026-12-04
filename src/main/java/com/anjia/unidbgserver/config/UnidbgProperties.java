@@ -22,12 +22,27 @@ public class UnidbgProperties {
     /**
      * 是否使用异步多线程
      */
-    boolean async = true;
+    boolean async = false;
+
+    /**
+     * 启动时是否预热加载 IPA 与原生签名引擎
+     */
+    boolean preload = true;
 
     /**
      * IPA 文件的绝对路径
      */
     String ipaPath;
+
+    public UnidbgProperties copy() {
+        UnidbgProperties copy = new UnidbgProperties();
+        copy.setDynarmic(this.dynarmic);
+        copy.setVerbose(this.verbose);
+        copy.setAsync(this.async);
+        copy.setPreload(this.preload);
+        copy.setIpaPath(this.ipaPath);
+        return copy;
+    }
 
     // Getters and Setters
     public boolean isDynarmic() {
@@ -52,6 +67,14 @@ public class UnidbgProperties {
 
     public void setAsync(boolean async) {
         this.async = async;
+    }
+
+    public boolean isPreload() {
+        return preload;
+    }
+
+    public void setPreload(boolean preload) {
+        this.preload = preload;
     }
 
     public String getIpaPath() {

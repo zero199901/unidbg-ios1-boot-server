@@ -10,7 +10,7 @@ import javax.annotation.Resource;
 import java.nio.charset.StandardCharsets;
 
 @RestController
-@RequestMapping(path = "/api/turing", produces = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(path = "/api/turing", produces = MediaType.TEXT_PLAIN_VALUE)
 public class TuringController {
     private static final Logger log = LoggerFactory.getLogger(TuringController.class);
 
@@ -27,12 +27,14 @@ public class TuringController {
         @RequestParam String url,
         @RequestBody(required = false) String body
     ) throws Exception {
+        long t0 = System.currentTimeMillis();
         byte[] bodyBytes = body != null ? body.getBytes(StandardCharsets.UTF_8) : new byte[0];
         String argus = turingServiceWorker.getArgus(url, bodyBytes).get();
-        log.info("argus: url={}, body.len={}, argus.len={}",
-            url.length() > 60 ? url.substring(0, 60) + "..." : url,
+        log.info("[HTTP-TRACE][POST /api/turing/argus] url={} bodyBytes={} argusLen={} durationMs={}",
+            url.length() > 64 ? url.substring(0, 64) + "..." : url,
             bodyBytes.length,
-            argus != null ? argus.length() : -1);
+            argus != null ? argus.length() : -1,
+            System.currentTimeMillis() - t0);
         return argus != null ? argus : "";
     }
 
